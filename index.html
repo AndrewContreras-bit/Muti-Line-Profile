@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Profile Card</title>
+		<style>
+			:root{--card-bg:#fff;--page-bg:#f3f4f6;--accent:#3b82f6;--muted:#6b7280}
+			html,body{height:100%;margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--page-bg);color:#111}
+			.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px}
+			.card{background:var(--card-bg);border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,.06);width:100%;max-width:420px;padding:24px;display:grid;grid-template-columns:72px 1fr;gap:16px}
+			.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px}
+			.meta{display:flex;flex-direction:column;justify-content:center}
+			.name{margin:0;font-size:1.1rem}
+			.title{color:var(--muted);font-size:.95rem;margin-top:4px}
+			.company{color:var(--muted);font-size:.85rem;margin-top:2px}
+			.details{grid-column:1/-1;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+			.row{display:flex;gap:12px;align-items:center}
+			.label{font-size:.82rem;color:var(--muted);min-width:72px}
+			.value{font-size:.95rem}
+			.bio{margin-top:8px;color:#111;line-height:1.35}
+			a.link{color:var(--accent);text-decoration:none}
+			@media (max-width:420px){.card{grid-template-columns:56px 1fr;padding:16px}}
+		</style>
+	</head>
+	<body>
+		<pre id="profileOutput" aria-label="Profile card" style="white-space:pre-wrap;margin:24px auto;max-width:680px;padding:18px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(16,24,40,.06);font-family:Consolas,Menlo,monospace;font-size:14px;color:#111"></pre>
+		<script>
+			const firstName = "Andrew";
+			const lastName = "Contreras";
+			const nickname = "Alexi";
+			const hobby = "Videogames";
+			const music = "Doesn't listen to music";
+			const app = "Youtube";
+			const dreamLocation = "Hawaii";
+			const quote = "To be or not to be, that is the question.";
+			const mood = "Neutral";
+			const title = "The One Who Codes";
+
+			const sep = '----------------------------------------';
+			const profileCard = `${sep}\n` +
+				` Name: ${firstName} "${nickname}" ${lastName}\n` +
+				` Title: ${title}\n` +
+				` Mood: ${mood}\n` +
+				` Music: ${music}\n` +
+				` App: ${app}\n` +
+				` Quote: ${quote}\n` +
+				` Hobby: ${hobby}\n\n` +
+				` DreamLocation: ${dreamLocation}\n` +
+				`${sep}`;
+			var alertMessage = "Alert! " + firstName + " is also known as " + nickname + "!";
+
+			console.log(profileCard);
+			console.log('---------------------------------------');
+			console.log(alertMessage);
+
+			const out = document.getElementById('profileOutput');
+			if(out) out.textContent = profileCard + '\n' + alertMessage;
+		</script>
+	</body>
+</html>
+
